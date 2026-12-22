@@ -1,20 +1,24 @@
 package com.easybank.presentation.login
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.easybank.R
 import com.easybank.domain.model.LoginError
 import com.easybank.domain.model.LoginResult
+import com.easybank.domain.repository.SessionRepository
 import com.easybank.domain.usecase.LoginUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
-    private val loginUseCase: LoginUseCase
+    private val loginUseCase: LoginUseCase,
+    private val sessionRepository: SessionRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LoginUiState())
@@ -48,7 +52,10 @@ class LoginViewModel @Inject constructor(
         val current = _uiState.value
         when (val result = loginUseCase(current.username, current.password)) {
             is LoginResult.Success -> {
-                _uiState.update { it.copy(isLoginSuccess = true, password = "") }
+                viewModelScope.launch {
+                    sessionRepository.setLoggedIn(true)
+                    _uiState.update { it.copy(isLoginSuccess = true, password = "") }
+                }
             }
 
             is LoginResult.Error -> {

@@ -10,10 +10,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -22,6 +23,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -43,7 +45,8 @@ import com.easybank.presentation.user.UserUiState
 @Composable
 fun ProfileScreen(
     userUiState: UserUiState,
-    onRetry: () -> Unit
+    onRetry: () -> Unit,
+    onLogout: () -> Unit
 ) {
     when {
         userUiState.isLoading -> {
@@ -71,17 +74,25 @@ fun ProfileScreen(
                 Button(onClick = onRetry) {
                     Text(text = stringResource(R.string.home_retry))
                 }
+                Spacer(modifier = Modifier.height(12.dp))
+                LogoutButton(onLogout = onLogout)
             }
         }
 
         userUiState.user != null -> {
-            ProfileContent(user = userUiState.user)
+            ProfileContent(
+                user = userUiState.user,
+                onLogout = onLogout
+            )
         }
     }
 }
 
 @Composable
-private fun ProfileContent(user: User) {
+private fun ProfileContent(
+    user: User,
+    onLogout: () -> Unit
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -141,6 +152,31 @@ private fun ProfileContent(user: User) {
                 }
             }
         }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        LogoutButton(
+            onLogout = onLogout,
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+}
+
+@Composable
+private fun LogoutButton(
+    onLogout: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    OutlinedButton(
+        onClick = onLogout,
+        modifier = modifier.height(50.dp)
+    ) {
+        Icon(
+            imageVector = Icons.AutoMirrored.Outlined.Logout,
+            contentDescription = null
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(text = stringResource(R.string.profile_logout))
     }
 }
 
@@ -177,6 +213,7 @@ private fun ProfileContentPreview() {
             website = "easybank.example",
             city = "London",
             companyName = "EasyBank"
-        )
+        ),
+        onLogout = {}
     )
 }

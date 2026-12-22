@@ -33,6 +33,7 @@
     <string name="profile_city">City</string>
     <string name="profile_company">Company</string>
     <string name="profile_website">Website</string>
+    <string name="profile_logout">Logout</string>
 
     <!-- Network Errors -->
     <string name="error_no_internet">No internet connection. Please check your network and try again.</string>

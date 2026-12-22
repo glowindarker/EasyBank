@@ -21,11 +21,11 @@ import com.easybank.presentation.user.UserViewModel
 
 @Composable
 fun EasyBankNavHost(
-    modifier: Modifier = Modifier,
-    isLoggedIn: Boolean = true
+    isLoggedIn: Boolean,
+    onLogout: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val navController = rememberNavController()
-    // TODO , isLoggedIn can come from DataStore to open Home directly when signed in.
     val startDestination: Any = if (isLoggedIn) MainRoute else LoginRoute
 
     NavHost(
@@ -44,13 +44,21 @@ fun EasyBankNavHost(
         }
 
         composable<MainRoute> {
-            MainTabContainer()
+            MainTabContainer(
+                onLogout = {
+                    onLogout()
+                    navController.navigate(LoginRoute) {
+                        popUpTo(MainRoute) { inclusive = true }
+                    }
+                }
+            )
         }
     }
 }
 
 @Composable
 private fun MainTabContainer(
+    onLogout: () -> Unit,
     userViewModel: UserViewModel = hiltViewModel()
 ) {
     val tabNavController = rememberNavController()
@@ -80,7 +88,8 @@ private fun MainTabContainer(
             composable<ProfileRoute> {
                 ProfileScreen(
                     userUiState = userUiState,
-                    onRetry = { userViewModel.retry() }
+                    onRetry = { userViewModel.retry() },
+                    onLogout = onLogout
                 )
             }
         }

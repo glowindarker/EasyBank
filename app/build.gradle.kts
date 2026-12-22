@@ -73,6 +73,8 @@ dependencies {
     implementation(libs.retrofit.converter.gson)
     implementation(libs.okhttp.logging.interceptor)
     implementation(libs.kotlinx.serialization.json)
+    // DataStore
+    implementation(libs.androidx.datastore.preferences)
     // Unit Testing
     testImplementation(libs.mockk)
     testImplementation(libs.kotlinx.coroutines.test)
