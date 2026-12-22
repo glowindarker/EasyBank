@@ -37,26 +37,31 @@ import com.easybank.domain.model.User
 import com.easybank.presentation.components.EasyBankErrorText
 import com.easybank.presentation.components.EasyBankText
 import com.easybank.presentation.components.EasyBankTitle
+import com.easybank.presentation.user.UserUiState
 
 @Composable
 fun HomeScreen(
+    userUiState: UserUiState,
+    onRetry: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val homeUiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     HomeContent(
-        uiState = uiState,
-        onRetry = { viewModel.retry() }
+        userUiState = userUiState,
+        accounts = homeUiState.accounts,
+        onRetry = onRetry
     )
 }
 
 @Composable
 private fun HomeContent(
-    uiState: HomeUiState,
+    userUiState: UserUiState,
+    accounts: List<AccountUiItem>,
     onRetry: () -> Unit
 ) {
     when {
-        uiState.isLoading -> {
+        userUiState.isLoading -> {
             Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
@@ -65,7 +70,7 @@ private fun HomeContent(
             }
         }
 
-        uiState.errorRes != null -> {
+        userUiState.errorRes != null -> {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -74,7 +79,7 @@ private fun HomeContent(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 EasyBankErrorText(
-                    text = stringResource(uiState.errorRes),
+                    text = stringResource(userUiState.errorRes),
                     textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.height(16.dp))
@@ -84,14 +89,14 @@ private fun HomeContent(
             }
         }
 
-        uiState.user != null -> {
+        userUiState.user != null -> {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 item {
-                    UserSummaryCard(user = uiState.user)
+                    UserSummaryCard(user = userUiState.user)
                 }
 
                 item {
@@ -105,7 +110,7 @@ private fun HomeContent(
                 }
 
                 items(
-                    items = uiState.accounts,
+                    items = accounts,
                     key = { it.id }
                 ) { account ->
                     AccountSummaryCard(account = account)
@@ -196,12 +201,11 @@ private fun AccountSummaryCard(account: AccountUiItem) {
     }
 }
 
-
 @Preview
 @Composable
 private fun HomeContentPreview() {
     HomeContent(
-        uiState = HomeUiState(
+        userUiState = UserUiState(
             isLoading = false,
             user = User(
                 id = 1,
@@ -212,27 +216,28 @@ private fun HomeContentPreview() {
                 website = "Website",
                 phone = "1234567890",
                 city = "city"
-            ),
-            accounts = listOf(
-                AccountUiItem(
-                    id = "current",
-                    titleRes = R.string.home_account_current,
-                    maskedNumber = "**** 1234",
-                    balance = "£5,250.00"
-                ),
-                AccountUiItem(
-                    id = "savings",
-                    titleRes = R.string.home_account_savings,
-                    maskedNumber = "**** 5678",
-                    balance = "£12,750.00"
-                ),
-                AccountUiItem(
-                    id = "credit card",
-                    titleRes = R.string.home_account_credit_card,
-                    maskedNumber = "**** 9012",
-                    balance = "£1,200.00"
-                )
             )
-        )
-    ){}
+        ),
+        accounts = listOf(
+            AccountUiItem(
+                id = "current",
+                titleRes = R.string.home_account_current,
+                maskedNumber = "**** 1234",
+                balance = "£5,250.00"
+            ),
+            AccountUiItem(
+                id = "savings",
+                titleRes = R.string.home_account_savings,
+                maskedNumber = "**** 5678",
+                balance = "£12,750.00"
+            ),
+            AccountUiItem(
+                id = "credit card",
+                titleRes = R.string.home_account_credit_card,
+                maskedNumber = "**** 9012",
+                balance = "£1,200.00"
+            )
+        ),
+        onRetry = {}
+    )
 }

@@ -6,13 +6,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.easybank.presentation.home.HomeScreen
 import com.easybank.presentation.login.LoginScreen
+import com.easybank.presentation.profile.ProfileScreen
+import com.easybank.presentation.user.UserViewModel
 
 @Composable
 fun EasyBankNavHost(
@@ -45,8 +50,11 @@ fun EasyBankNavHost(
 }
 
 @Composable
-private fun MainTabContainer() {
+private fun MainTabContainer(
+    userViewModel: UserViewModel = hiltViewModel()
+) {
     val tabNavController = rememberNavController()
+    val userUiState by userViewModel.uiState.collectAsStateWithLifecycle()
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -58,7 +66,10 @@ private fun MainTabContainer() {
             modifier = Modifier.padding(innerPadding)
         ) {
             composable<HomeRoute> {
-                HomeScreen()
+                HomeScreen(
+                    userUiState = userUiState,
+                    onRetry = { userViewModel.retry() }
+                )
             }
             composable<PaymentsRoute> {
                 PlaceholderScreen(name = "Payments")
@@ -67,7 +78,10 @@ private fun MainTabContainer() {
                 PlaceholderScreen(name = "Cards")
             }
             composable<ProfileRoute> {
-                PlaceholderScreen(name = "Profile")
+                ProfileScreen(
+                    userUiState = userUiState,
+                    onRetry = { userViewModel.retry() }
+                )
             }
         }
     }

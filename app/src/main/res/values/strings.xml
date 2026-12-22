@@ -27,6 +27,13 @@
     <string name="home_available_balance">Available balance</string>
     <string name="home_retry">Retry</string>
 
+    <!-- Profile -->
+    <string name="profile_email">Email</string>
+    <string name="profile_phone">Phone</string>
+    <string name="profile_city">City</string>
+    <string name="profile_company">Company</string>
+    <string name="profile_website">Website</string>
+
     <!-- Network Errors -->
     <string name="error_no_internet">No internet connection. Please check your network and try again.</string>
     <string name="error_timeout">The request timed out. Please try again.</string>

@@ -6,6 +6,8 @@ import com.easybank.data.repository.UserRepositoryImpl
 import com.easybank.domain.repository.AccountRepository
 import com.easybank.domain.repository.LoginRepository
 import com.easybank.domain.repository.UserRepository
+import com.easybank.network.NetworkChecker
+import com.easybank.network.NetworkCheckerImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -27,4 +29,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindAccountRepository(impl: AccountRepositoryImpl): AccountRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindNetworkChecker(impl: NetworkCheckerImpl): NetworkChecker
 }

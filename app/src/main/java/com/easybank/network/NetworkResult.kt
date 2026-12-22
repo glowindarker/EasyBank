@@ -10,7 +10,7 @@ sealed interface NetworkResult<out T> {
 }
 
 enum class NetworkError {
-    NO_INTERNET,//TODO
+    NO_INTERNET,
     TIMEOUT,
     UNAUTHORIZED,
     NOT_FOUND,
@@ -20,7 +20,13 @@ enum class NetworkError {
     UNKNOWN
 }
 
-suspend fun <T> safeApiCall(apiCall: suspend () -> T): NetworkResult<T> {
+suspend fun <T> safeApiCall(
+    networkChecker: NetworkChecker,
+    apiCall: suspend () -> T
+): NetworkResult<T> {
+    if (networkChecker.isConnected().not()) {
+        return NetworkResult.Error(NetworkError.NO_INTERNET)
+    }
     return try {
         NetworkResult.Success(apiCall())
     } catch (e: SocketTimeoutException) {
