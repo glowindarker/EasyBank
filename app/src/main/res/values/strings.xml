@@ -43,4 +43,7 @@
     <string name="error_server">Server error occurred. Please try again later.</string>
     <string name="error_empty_response">No user mapped with this credentials.</string>
     <string name="error_unknown">Something went wrong. Please try again.</string>
+
+    <!-- Placeholders -->
+    <string name="coming_soon">Coming soon</string>
 </resources>

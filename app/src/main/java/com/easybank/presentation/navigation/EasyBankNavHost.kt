@@ -1,6 +1,5 @@
 package com.easybank.presentation.navigation
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -10,15 +9,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.easybank.presentation.components.EasyBankText
+import com.easybank.R
+import com.easybank.presentation.ComingSoonScreen
 import com.easybank.presentation.home.HomeScreen
 import com.easybank.presentation.login.LoginScreen
 import com.easybank.presentation.profile.ProfileScreen
@@ -69,11 +68,11 @@ private fun MainTabContainer(
     val tabNavController = rememberNavController()
     val userUiState by userViewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
-    val context = LocalContext.current
+    val refreshErrorMessage = userUiState.refreshErrorRes?.let { stringResource(it) }
 
-    LaunchedEffect(userUiState.refreshErrorRes) {
-        userUiState.refreshErrorRes?.let { errorRes ->
-            snackbarHostState.showSnackbar(context.getString(errorRes))
+    LaunchedEffect(refreshErrorMessage) {
+        refreshErrorMessage?.let {
+            snackbarHostState.showSnackbar(it)
             userViewModel.clearRefreshError()
         }
     }
@@ -96,10 +95,10 @@ private fun MainTabContainer(
                 )
             }
             composable<PaymentsRoute> {
-                PlaceholderScreen(name = "Payments")
+                ComingSoonScreen(name = stringResource(R.string.payments))
             }
             composable<CardsRoute> {
-                PlaceholderScreen(name = "Cards")
+                ComingSoonScreen(name = stringResource(R.string.cards))
             }
             composable<ProfileRoute> {
                 ProfileScreen(
@@ -110,18 +109,5 @@ private fun MainTabContainer(
                 )
             }
         }
-    }
-}
-
-@Composable
-private fun PlaceholderScreen(
-    name: String,
-    modifier: Modifier = Modifier
-) {
-    Box(
-        modifier = modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        EasyBankText(text = name)
     }
 }
