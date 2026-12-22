@@ -1,6 +1,6 @@
 package com.easybank.network
 
-import com.easybank.data.remote.dto.UserDto
+import com.easybank.data.dto.UserDto
 import retrofit2.http.GET
 
 interface UserApiService {

@@ -1,4 +1,4 @@
-package com.easybank.data.remote.dto
+package com.easybank.data.dto
 
 import com.google.gson.annotations.SerializedName
 

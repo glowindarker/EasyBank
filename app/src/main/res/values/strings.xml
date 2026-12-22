@@ -40,7 +40,6 @@
     <string name="error_unauthorized">You are not authorized to access this data.</string>
     <string name="error_not_found">Requested customer data was not found.</string>
     <string name="error_server">Server error occurred. Please try again later.</string>
-    <string name="error_serialization">Unable to read server response.</string>
-    <string name="error_empty_response">No customer data was returned.</string>
+    <string name="error_empty_response">No user mapped with this credentials.</string>
     <string name="error_unknown">Something went wrong. Please try again.</string>
 </resources>

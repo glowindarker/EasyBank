@@ -66,7 +66,6 @@ private fun NetworkError.toMessageRes(): Int = when (this) {
     NetworkError.UNAUTHORIZED -> R.string.error_unauthorized
     NetworkError.NOT_FOUND -> R.string.error_not_found
     NetworkError.SERVER_ERROR -> R.string.error_server
-    NetworkError.SERIALIZATION -> R.string.error_serialization
     NetworkError.EMPTY_RESPONSE -> R.string.error_empty_response
     NetworkError.UNKNOWN -> R.string.error_unknown
 }

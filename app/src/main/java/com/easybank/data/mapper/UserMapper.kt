@@ -1,6 +1,6 @@
 package com.easybank.data.mapper
 
-import com.easybank.data.remote.dto.UserDto
+import com.easybank.data.dto.UserDto
 import com.easybank.domain.model.User
 
 fun UserDto.toDomain(): User = User(

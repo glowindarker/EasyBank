@@ -1,6 +1,5 @@
 package com.easybank.network
 
-import com.google.gson.JsonParseException
 import retrofit2.HttpException
 import java.net.SocketTimeoutException
 
@@ -15,7 +14,6 @@ enum class NetworkError {
     UNAUTHORIZED,
     NOT_FOUND,
     SERVER_ERROR,
-    SERIALIZATION,
     EMPTY_RESPONSE,
     UNKNOWN
 }
@@ -39,8 +37,6 @@ suspend fun <T> safeApiCall(
             else -> NetworkError.UNKNOWN
         }
         NetworkResult.Error(error)
-    } catch (e: JsonParseException) {
-        NetworkResult.Error(NetworkError.SERIALIZATION)
     } catch (e: Exception) {
         NetworkResult.Error(NetworkError.UNKNOWN)
     }
