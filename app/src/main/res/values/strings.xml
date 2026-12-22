@@ -16,4 +16,24 @@
     <string name="login_error_empty_username">Username is required</string>
     <string name="login_error_empty_password">Password is required</string>
     <string name="login_error_invalid_credentials">Invalid username or password</string>
+
+    <!-- Home -->
+    <string name="home_welcome">Welcome, %1$s</string>
+    <string name="home_username">%1$s</string>
+    <string name="home_accounts_title">Your Accounts</string>
+    <string name="home_account_current">Current Account</string>
+    <string name="home_account_savings">Savings Account</string>
+    <string name="home_account_credit_card">Credit Card</string>
+    <string name="home_available_balance">Available balance</string>
+    <string name="home_retry">Retry</string>
+
+    <!-- Network Errors -->
+    <string name="error_no_internet">No internet connection. Please check your network and try again.</string>
+    <string name="error_timeout">The request timed out. Please try again.</string>
+    <string name="error_unauthorized">You are not authorized to access this data.</string>
+    <string name="error_not_found">Requested customer data was not found.</string>
+    <string name="error_server">Server error occurred. Please try again later.</string>
+    <string name="error_serialization">Unable to read server response.</string>
+    <string name="error_empty_response">No customer data was returned.</string>
+    <string name="error_unknown">Something went wrong. Please try again.</string>
 </resources>

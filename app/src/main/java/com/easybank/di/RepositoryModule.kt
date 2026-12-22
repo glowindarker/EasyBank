@@ -1,7 +1,11 @@
 package com.easybank.di
 
+import com.easybank.data.repository.AccountRepositoryImpl
 import com.easybank.data.repository.LoginRepositoryImpl
+import com.easybank.data.repository.UserRepositoryImpl
+import com.easybank.domain.repository.AccountRepository
 import com.easybank.domain.repository.LoginRepository
+import com.easybank.domain.repository.UserRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -15,4 +19,12 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindLoginRepository(impl: LoginRepositoryImpl): LoginRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindUserRepository(impl: UserRepositoryImpl): UserRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAccountRepository(impl: AccountRepositoryImpl): AccountRepository
 }

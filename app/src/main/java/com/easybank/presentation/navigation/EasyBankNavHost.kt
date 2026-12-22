@@ -11,12 +11,13 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.easybank.presentation.home.HomeScreen
 import com.easybank.presentation.login.LoginScreen
 
 @Composable
 fun EasyBankNavHost(
     modifier: Modifier = Modifier,
-    isLoggedIn: Boolean = false
+    isLoggedIn: Boolean = true
 ) {
     val navController = rememberNavController()
     // TODO , isLoggedIn can come from DataStore to open Home directly when signed in.
@@ -57,7 +58,7 @@ private fun MainTabContainer() {
             modifier = Modifier.padding(innerPadding)
         ) {
             composable<HomeRoute> {
-                PlaceholderScreen(name = "Home")
+                HomeScreen()
             }
             composable<PaymentsRoute> {
                 PlaceholderScreen(name = "Payments")

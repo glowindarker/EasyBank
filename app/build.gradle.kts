@@ -70,7 +70,7 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
     // Networking & Serialization
     implementation(libs.retrofit)
-    implementation(libs.retrofit.converter.kotlinx.serialization)
+    implementation(libs.retrofit.converter.gson)
     implementation(libs.okhttp.logging.interceptor)
     implementation(libs.kotlinx.serialization.json)
     // Unit Testing
