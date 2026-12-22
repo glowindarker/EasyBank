@@ -1,3 +1,19 @@
 <resources>
     <string name="app_name">EasyBank</string>
+    <string name="home">Home</string>
+    <string name="cards">Cards</string>
+    <string name="payments">Payments</string>
+    <string name="profile">Profile</string>
+
+    <!-- Login -->
+    <string name="login_welcome_title">Welcome to EasyBank</string>
+    <string name="login_subtitle">Sign in to explore your accounts</string>
+    <string name="login_username">Username</string>
+    <string name="login_password">Password</string>
+    <string name="login_button">Login</string>
+    <string name="login_show_password">Show password</string>
+    <string name="login_hide_password">Hide password</string>
+    <string name="login_error_empty_username">Username is required</string>
+    <string name="login_error_empty_password">Password is required</string>
+    <string name="login_error_invalid_credentials">Invalid username or password</string>
 </resources>
