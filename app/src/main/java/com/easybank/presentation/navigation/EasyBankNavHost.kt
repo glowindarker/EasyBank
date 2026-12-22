@@ -4,10 +4,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
@@ -63,10 +68,20 @@ private fun MainTabContainer(
 ) {
     val tabNavController = rememberNavController()
     val userUiState by userViewModel.uiState.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val context = LocalContext.current
+
+    LaunchedEffect(userUiState.refreshErrorRes) {
+        userUiState.refreshErrorRes?.let { errorRes ->
+            snackbarHostState.showSnackbar(context.getString(errorRes))
+            userViewModel.clearRefreshError()
+        }
+    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        bottomBar = { BottomNavBar(tabNavController) }
+        bottomBar = { BottomNavBar(tabNavController) },
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
     ) { innerPadding ->
         NavHost(
             navController = tabNavController,
@@ -76,7 +91,8 @@ private fun MainTabContainer(
             composable<HomeRoute> {
                 HomeScreen(
                     userUiState = userUiState,
-                    onRetry = { userViewModel.retry() }
+                    onRetry = { userViewModel.retry() },
+                    onRefresh = { userViewModel.refresh() }
                 )
             }
             composable<PaymentsRoute> {
@@ -89,6 +105,7 @@ private fun MainTabContainer(
                 ProfileScreen(
                     userUiState = userUiState,
                     onRetry = { userViewModel.retry() },
+                    onRefresh = { userViewModel.refresh() },
                     onLogout = onLogout
                 )
             }

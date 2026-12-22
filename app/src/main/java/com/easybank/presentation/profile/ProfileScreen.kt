@@ -20,11 +20,13 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,10 +44,12 @@ import com.easybank.presentation.components.EasyBankText
 import com.easybank.presentation.components.EasyBankTitle
 import com.easybank.presentation.user.UserUiState
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
     userUiState: UserUiState,
     onRetry: () -> Unit,
+    onRefresh: () -> Unit,
     onLogout: () -> Unit
 ) {
     when {
@@ -80,10 +84,16 @@ fun ProfileScreen(
         }
 
         userUiState.user != null -> {
-            ProfileContent(
-                user = userUiState.user,
-                onLogout = onLogout
-            )
+            PullToRefreshBox(
+                isRefreshing = userUiState.isRefreshing,
+                onRefresh = onRefresh,
+                modifier = Modifier.fillMaxSize()
+            ) {
+                ProfileContent(
+                    user = userUiState.user,
+                    onLogout = onLogout
+                )
+            }
         }
     }
 }

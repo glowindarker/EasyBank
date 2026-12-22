@@ -24,34 +24,60 @@ class UserViewModel @Inject constructor(
     val uiState: StateFlow<UserUiState> = _uiState.asStateFlow()
 
     init {
-        loadUser()
+        loadUser(isRefresh = false)
     }
 
     internal fun retry() {
-        loadUser()
+        loadUser(isRefresh = false)
     }
 
-    private fun loadUser() {
+    internal fun refresh() {
+        val current = _uiState.value
+        if (current.isLoading || current.isRefreshing) return
+        loadUser(isRefresh = true)
+    }
+
+    internal fun clearRefreshError() {
+        _uiState.update { it.copy(refreshErrorRes = null) }
+    }
+
+    private fun loadUser(isRefresh: Boolean) {
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, errorRes = null) }
+            _uiState.update {
+                if (isRefresh) {
+                    it.copy(isRefreshing = true, refreshErrorRes = null)
+                } else {
+                    it.copy(isLoading = true, errorRes = null, refreshErrorRes = null)
+                }
+            }
 
             when (val result = getUserUseCase()) {
                 is NetworkResult.Success -> {
                     _uiState.update {
                         it.copy(
                             isLoading = false,
+                            isRefreshing = false,
                             user = result.data,
-                            errorRes = null
+                            errorRes = null,
+                            refreshErrorRes = null
                         )
                     }
                 }
 
                 is NetworkResult.Error -> {
-                    _uiState.update {
-                        it.copy(
-                            isLoading = false,
-                            errorRes = result.error.toMessageRes()
-                        )
+                    _uiState.update { state ->
+                        if (isRefresh && state.user != null) {
+                            state.copy(
+                                isRefreshing = false,
+                                refreshErrorRes = result.error.toMessageRes()
+                            )
+                        } else {
+                            state.copy(
+                                isLoading = false,
+                                isRefreshing = false,
+                                errorRes = result.error.toMessageRes()
+                            )
+                        }
                     }
                 }
             }

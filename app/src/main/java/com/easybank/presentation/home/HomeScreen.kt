@@ -16,8 +16,10 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -43,6 +45,7 @@ import com.easybank.presentation.user.UserUiState
 fun HomeScreen(
     userUiState: UserUiState,
     onRetry: () -> Unit,
+    onRefresh: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val homeUiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -50,15 +53,18 @@ fun HomeScreen(
     HomeContent(
         userUiState = userUiState,
         accounts = homeUiState.accounts,
-        onRetry = onRetry
+        onRetry = onRetry,
+        onRefresh = onRefresh
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun HomeContent(
     userUiState: UserUiState,
     accounts: List<AccountUiItem>,
-    onRetry: () -> Unit
+    onRetry: () -> Unit,
+    onRefresh: () -> Unit
 ) {
     when {
         userUiState.isLoading -> {
@@ -90,30 +96,36 @@ private fun HomeContent(
         }
 
         userUiState.user != null -> {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+            PullToRefreshBox(
+                isRefreshing = userUiState.isRefreshing,
+                onRefresh = onRefresh,
+                modifier = Modifier.fillMaxSize()
             ) {
-                item {
-                    UserSummaryCard(user = userUiState.user)
-                }
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    item {
+                        UserSummaryCard(user = userUiState.user)
+                    }
 
-                item {
-                    Spacer(modifier = Modifier.height(8.dp))
-                    EasyBankText(
-                        text = stringResource(R.string.home_accounts_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.semantics { heading() }
-                    )
-                }
+                    item {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        EasyBankText(
+                            text = stringResource(R.string.home_accounts_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.semantics { heading() }
+                        )
+                    }
 
-                items(
-                    items = accounts,
-                    key = { it.id }
-                ) { account ->
-                    AccountSummaryCard(account = account)
+                    items(
+                        items = accounts,
+                        key = { it.id }
+                    ) { account ->
+                        AccountSummaryCard(account = account)
+                    }
                 }
             }
         }
@@ -238,6 +250,7 @@ private fun HomeContentPreview() {
                 balance = "£1,200.00"
             )
         ),
-        onRetry = {}
+        onRetry = {},
+        onRefresh = {}
     )
 }
